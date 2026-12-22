@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="A private, browser-based toolkit for PDFs, images, passwords, QR codes and CSV files. Work locally without uploading your files."
+    />
+    <title>LocalKit · Private browser tools</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="lib/pdf-lib.min.js"></script>
+    <script defer src="lib/papa.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#"
+          ><img src="assets/mark.svg" alt="" width="36" height="36" />LocalKit</a
+        >
+        <nav>
+          <button id="all" aria-pressed="true"><i data-i="grid"></i>All tools</button
+          ><button id="favorites" aria-pressed="false">
+            <i data-i="star"></i>Favorites<span id="saved"></span>
+          </button>
+        </nav>
+        <div class="right">
+          <button id="privacy" aria-label="How privacy works">
+            <i data-i="shield"></i><span>How privacy works</span></button
+          ><span class="divider"></span
+          ><button id="theme" class="square" aria-label="Switch theme"></button
+          ><a
+            class="square"
+            href="https://github.com/harshil734/privacy-first-toolkit"
+            aria-label="View project on GitHub"
+            title="View source on GitHub"
+            ><i data-i="github"></i
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="copy">
+          <span class="flag"><i data-i="lock"></i>100% browser-based</span>
+          <h1>Your files <em>stay yours.</em></h1>
+          <p>
+            Everyday tools for PDFs, images, and more.<br />No uploads, no accounts, no tracking.
+          </p>
+        </div>
+        <img src="assets/folder.svg" alt="" width="500" height="244" />
+      </section>
+      <div class="controls">
+        <div id="categories" role="group" aria-label="Tool categories"></div>
+        <label class="search"
+          ><i data-i="search"></i
+          ><input
+            type="search"
+            id="search"
+            placeholder="Search tools..."
+            aria-label="Search tools"
+            maxlength="80"
+            autocomplete="off"
+          /><kbd>/</kbd></label
+        >
+      </div>
+      <section id="grid" aria-label="Available tools"></section>
+      <div id="empty" hidden>
+        <i data-i="search"></i>
+        <h2></h2>
+        <p></p>
+        <button id="reset" class="primary">Show all tools</button>
+      </div>
+      <footer>
+        <span>Built by <a href="https://github.com/harshil734">Harshil Shah</a></span
+        ><span id="offline"><i data-i="shield"></i>Files processed locally</span>
+      </footer>
+      <noscript>LocalKit needs JavaScript to process files in your browser.</noscript>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="dialog-head">
+        <div id="toolIcon"></div>
+        <h2 id="title"></h2>
+        <button class="square" id="close" aria-label="Close"><i data-i="close"></i></button>
+      </div>
+      <div id="panel"></div>
+      <div class="notice"><i data-i="shield"></i>Processed on this device</div>
+    </dialog>
+  </body>
+</html>
