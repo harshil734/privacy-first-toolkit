@@ -42,7 +42,7 @@ if not live:
     ctx.route('**/*', handle)
 page.goto(url)
 if live:
-    page.wait_for_function("document.getElementById('offline').textContent.includes('Ready offline')", timeout=30000)
+    page.locator("#offline").filter(has_text="Ready offline").wait_for(timeout=30000)
     ctx.set_offline(True)
     page.reload()
     page.wait_for_selector('.card')
